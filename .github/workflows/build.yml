@@ -11,6 +11,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Unpack project
+        run: |
+          unzip -o DynamicIsland.zip
+          ls DynamicIsland DynamicIsland/app
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -21,9 +26,10 @@ jobs:
           gradle-version: 8.5
 
       - name: Build debug APK
+        working-directory: DynamicIsland
         run: gradle assembleDebug --stacktrace
 
       - uses: actions/upload-artifact@v4
         with:
           name: DynamicIsland-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: DynamicIsland/app/build/outputs/apk/debug/app-debug.apk
